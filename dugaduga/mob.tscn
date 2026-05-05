@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bx38ioup8he42"]
+
+[ext_resource type="Script" uid="uid://bbtd6e7esu6yh" path="res://mob.gd" id="1_1qmh0"]
+[ext_resource type="Texture2D" uid="uid://bxmhmgi8qsuuw" path="res://art/e_flying1.png" id="2_cixyi"]
+[ext_resource type="Texture2D" uid="uid://c7n035lxisktm" path="res://art/e_flying2.png" id="3_7ulmv"]
+[ext_resource type="Texture2D" uid="uid://c2324xjo0uw06" path="res://art/shark_swim1.png" id="4_1qmh0"]
+[ext_resource type="Texture2D" uid="uid://dvcyf3m51rp4a" path="res://art/e_flying3.png" id="4_pcqmr"]
+[ext_resource type="Texture2D" uid="uid://bnbc4o5syu6up" path="res://art/e_walk1.png" id="5_b3mxk"]
+[ext_resource type="Texture2D" uid="uid://bt41kfrgovmkt" path="res://art/shark_swim2.png" id="5_gfurk"]
+[ext_resource type="Texture2D" uid="uid://bhwc7ia36e6yo" path="res://art/e_flying4.png" id="5_jbnni"]
+[ext_resource type="Texture2D" uid="uid://c5ouwtdwsle0n" path="res://art/e_walk2.png" id="6_1qmh0"]
+[ext_resource type="Texture2D" uid="uid://5t3b3svf4fd2" path="res://art/e_walk3.png" id="6_gfurk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pcqmr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cixyi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7ulmv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pcqmr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jbnni")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1qmh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gfurk")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_gfurk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_b3mxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1qmh0")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gfurk"]
+radius = 25.0
+height = 66.0
+
+[node name="Mob" type="RigidBody2D" unique_id=2074860246 groups=["mobs"]]
+position = Vector2(282, 323)
+disable_mode = 2
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_1qmh0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=549252720]
+position = Vector2(-0.9999981, -0.49998283)
+scale = Vector2(0.435, 0.5)
+sprite_frames = SubResource("SpriteFrames_pcqmr")
+animation = &"swim"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=82688352]
+position = Vector2(1, 0)
+rotation = -1.5967109
+shape = SubResource("CapsuleShape2D_gfurk")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=177669329]
+position = Vector2(-274, -315)
+rect = Rect2(-10, -10, 483, 719)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
